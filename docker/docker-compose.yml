@@ -6,7 +6,7 @@ services:
     ports:
       - "3000:3000"
     environment:
-      - DB_HOST=192.168.54.10
+      - DB_HOST=192.168.56.2      # <--- UBAH KE IP INI
       - DB_PORT=3306
       - DB_NAME=app1_db
       - DB_USER=app1_user
@@ -19,9 +19,10 @@ services:
     ports:
       - "3001:3000"
     environment:
-      - DB_HOST=192.168.56.2      # Sudah disesuaikan ke IP VM DB Anda
+      - DB_HOST=192.168.56.2      # Ini sudah benar
       - DB_PORT=3306
       - DB_NAME=app2_db
       - DB_USER=app2_user
-      - DB_PASS=PasswordApp2_Secure # Diisi langsung atau lewat .env
+      - DB_PASS=${APP2_DB_PASS}   # Bisa disamakan pakai variabel .env agar rapi
     restart: unless-stopped
+
