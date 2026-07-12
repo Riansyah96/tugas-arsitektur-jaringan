@@ -6,7 +6,7 @@ services:
     ports:
       - "3000:3000"
     environment:
-      - DB_HOST=192.168.56.2      # <--- UBAH KE IP INI
+      - DB_HOST=192.168.56.2     
       - DB_PORT=3306
       - DB_NAME=app1_db
       - DB_USER=app1_user
@@ -19,10 +19,10 @@ services:
     ports:
       - "3001:3000"
     environment:
-      - DB_HOST=192.168.56.2      # Ini sudah benar
+      - DB_HOST=192.168.56.2     
       - DB_PORT=3306
       - DB_NAME=app2_db
       - DB_USER=app2_user
-      - DB_PASS=${APP2_DB_PASS}   # Bisa disamakan pakai variabel .env agar rapi
+      - DB_PASS=${APP2_DB_PASS}  
     restart: unless-stopped
 
